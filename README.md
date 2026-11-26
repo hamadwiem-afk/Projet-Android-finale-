@@ -226,7 +226,6 @@ La recherche par nom dans l'écran d'accueil est effectuée localement sur la li
 
 - Bannière **Café du moment**
 - Barre de **recherche** par nom
-- Catégories affichées : **Tous / Froids** (le filtre « Chauds » a été retiré)
 - Grille de cartes avec image, nom, type
 - Cœur (favori) et bouton **+** (ajout rapide au panier) sur chaque carte
 
