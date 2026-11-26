@@ -1,5 +1,4 @@
 package com.example.myapplication.ui.screens
-
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -27,7 +26,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AcUnit
-import androidx.compose.material.icons.filled.LocalCafe
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -102,8 +100,6 @@ fun CoffeesScreen(
                 .fillMaxWidth()
                 .statusBarsPadding()
         ) {
-            // Sur les grands écrans, les filtres restent à gauche et les boissons
-            // occupent toute la partie droite. Sur téléphone, on garde une colonne.
             val isWideScreen = maxWidth >= 700.dp
 
             if (isWideScreen) {
@@ -293,12 +289,7 @@ private fun CategoryFilters(
 ) {
     val chips: @Composable () -> Unit = {
         FilterChip("Tous", null, typeFilter == null) { onSelect(null) }
-        FilterChip("Chauds", Icons.Default.LocalCafe, typeFilter == CoffeeType.HOT) {
-            onSelect(CoffeeType.HOT)
-        }
-        FilterChip("Froids", Icons.Default.AcUnit, typeFilter == CoffeeType.ICED) {
-            onSelect(CoffeeType.ICED)
-        }
+
     }
 
     if (vertical) {
@@ -419,9 +410,6 @@ private fun CoffeeGrid(
     }
 }
 
-/* =========================================================
-   BANNIÈRE : CAFÉ DU MOMENT
-   ========================================================= */
 
 @Composable
 private fun FeaturedBanner(
@@ -500,10 +488,6 @@ private fun FeaturedBanner(
     }
 }
 
-
-/* =========================================================
-   CHIP DE CATÉGORIE
-   ========================================================= */
 
 @Composable
 private fun FilterChip(

@@ -97,7 +97,6 @@ fun CoffeeDetailScreen(
 
         when {
 
-            // ---------- CHARGEMENT ----------
 
             isLoading -> {
 
@@ -106,8 +105,6 @@ fun CoffeeDetailScreen(
                     color = CoffeeColors.Accent
                 )
             }
-
-            // ---------- ERREUR ----------
 
             error != null -> {
 
@@ -195,9 +192,6 @@ fun CoffeeDetailScreen(
 }
 
 
-/* =========================================================
-   CONTENU DE LA PAGE DÉTAIL
-   ========================================================= */
 
 @Composable
 private fun CoffeeDetailContent(
@@ -214,17 +208,12 @@ private fun CoffeeDetailContent(
 
     Box(modifier = Modifier.fillMaxSize()) {
 
-        // =================================================
-        // PAGE QUI DÉFILE
-        // =================================================
-
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
         ) {
 
-            // ---------- EN-TÊTE TERRACOTTA + IMAGE ----------
 
             BoxWithConstraints(
                 modifier = Modifier
@@ -241,8 +230,6 @@ private fun CoffeeDetailContent(
                         .fillMaxWidth()
                         .height(heroHeight)
                 ) {
-
-                    // Fond terracotta
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -250,7 +237,6 @@ private fun CoffeeDetailContent(
                             .background(CoffeeColors.Accent)
                     )
 
-                    // Titre en filigrane
                     Text(
                         text = coffee.title,
 
@@ -269,7 +255,6 @@ private fun CoffeeDetailContent(
                         overflow = TextOverflow.Clip
                     )
 
-                    // Feuille sombre arrondie
                     Box(
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
@@ -284,7 +269,6 @@ private fun CoffeeDetailContent(
                             )
                     )
 
-                    // Image ronde
                     AsyncImage(
                         model = coffee.image,
 
@@ -305,7 +289,6 @@ private fun CoffeeDetailContent(
                         contentScale = ContentScale.Crop
                     )
 
-                    // Bouton retour
                     CircleIconButton(
                         onClick = onBack,
 
@@ -321,7 +304,6 @@ private fun CoffeeDetailContent(
                         )
                     }
 
-                    // Bouton favori (le cœur s'ajoute / se retire des favoris)
                     CircleIconButton(
                         onClick = onToggleFavorite,
 
@@ -348,7 +330,6 @@ private fun CoffeeDetailContent(
                 }
             }
 
-            // ---------- CONTENU ----------
 
             Column(
                 modifier = Modifier
@@ -358,7 +339,6 @@ private fun CoffeeDetailContent(
                     .padding(horizontal = 22.dp)
             ) {
 
-                // Nom + type
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
@@ -395,7 +375,6 @@ private fun CoffeeDetailContent(
 
                 Spacer(modifier = Modifier.height(14.dp))
 
-                // Description
                 if (coffee.description.isNotBlank()) {
 
                     Text(
@@ -408,7 +387,6 @@ private fun CoffeeDetailContent(
                     Spacer(modifier = Modifier.height(22.dp))
                 }
 
-                // Ingrédients (lecture seule)
                 Text(
                     text = "Ingrédients",
                     color = CoffeeColors.OnDark,
@@ -481,14 +459,10 @@ private fun CoffeeDetailContent(
                     )
                 }
 
-                // Espace pour ne pas masquer le contenu derrière le bouton fixe
                 Spacer(modifier = Modifier.height(120.dp))
             }
         }
 
-        // =================================================
-        // BOUTON FIXE EN BAS : AJOUTER AU PANIER
-        // =================================================
 
         Button(
             onClick = {
@@ -533,9 +507,6 @@ private fun CoffeeDetailContent(
 }
 
 
-/* =========================================================
-   BOUTON ROND (retour / favori)
-   ========================================================= */
 
 @Composable
 private fun CircleIconButton(

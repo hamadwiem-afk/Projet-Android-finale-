@@ -1,28 +1,32 @@
 package com.example.myapplication.data.remote
 
 import com.example.myapplication.data.model.CoffeeDto
-import com.example.myapplication.data.model.CoffeeType
+import com.example.myapplication.data.model.CocktailResponse
 import io.ktor.client.call.body
 import io.ktor.client.request.get
 
+/**
+ * API TheCocktailDB : recherche de boissons contenant "coffee".
+ * Clé 1 : clé de test destinée aux projets éducatifs.
+ */
 object CoffeeApi {
 
     private const val BASE_URL =
-        "https://api.sampleapis.com/coffee"
+        "https://www.thecocktaildb.com/api/json/v1/1"
 
-    /**
-     * Récupère tous les cafés d'un type.
-     *
-     * Exemples :
-     * GET /coffee/hot
-     * GET /coffee/iced
-     */
-    suspend fun getCoffees(
-        type: CoffeeType
-    ): List<CoffeeDto> {
-
+    suspend fun getCoffeeDrinks(): List<CoffeeDto> {
         return KtorClient.client
-            .get("$BASE_URL/${type.path}")
-            .body()
+            .get("$BASE_URL/search.php?s=coffee")
+            .body<CocktailResponse>()
+            .drinks
+            .orEmpty()
+    }
+
+    suspend fun getCoffeeDrink(id: String): CoffeeDto? {
+        return KtorClient.client
+            .get("$BASE_URL/lookup.php?i=$id")
+            .body<CocktailResponse>()
+            .drinks
+            ?.firstOrNull()
     }
 }

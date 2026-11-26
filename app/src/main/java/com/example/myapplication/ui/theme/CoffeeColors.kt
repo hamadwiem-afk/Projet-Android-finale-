@@ -2,9 +2,6 @@ package com.example.myapplication.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-/**
- * Palette du design "Coffee Vibe" (noir / terracotta / beige).
- */
 object CoffeeColors {
 
     val Background = Color(0xFF121212)    // fond des écrans

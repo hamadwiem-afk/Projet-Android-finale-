@@ -28,10 +28,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.myapplication.ui.theme.CoffeeColors
 
-/**
- * Barre du bas : Accueil / Favoris / Panier.
- * selected = "coffees", "favorites" ou "cart"
- */
 @Composable
 fun CoffeeBottomBar(
     selected: String,

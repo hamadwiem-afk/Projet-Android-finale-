@@ -69,19 +69,14 @@ fun CheckoutScreen(
 
     val totalItems = cart.sumOf { it.quantity }
 
-    // =====================================================
-    // CHAMPS (pré-remplis avec les dernières coordonnées)
-    // =====================================================
 
     var name by remember { mutableStateOf(savedContact.name) }
     var phone by remember { mutableStateOf(savedContact.phone) }
     var email by remember { mutableStateOf(savedContact.email) }
     var address by remember { mutableStateOf(savedContact.address) }
 
-    // Erreurs affichées seulement après un essai de validation
     var showErrors by remember { mutableStateOf(false) }
 
-    // Message de confirmation (nom, nombre d'articles)
     var confirmation by remember {
         mutableStateOf<Pair<String, Int>?>(null)
     }
@@ -122,10 +117,6 @@ fun CheckoutScreen(
             .imePadding()
     ) {
 
-        // =================================================
-        // EN-TÊTE
-        // =================================================
-
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -161,9 +152,6 @@ fun CheckoutScreen(
             )
         }
 
-        // =================================================
-        // FORMULAIRE + RÉCAPITULATIF
-        // =================================================
 
         Column(
             modifier = Modifier
@@ -269,7 +257,6 @@ fun CheckoutScreen(
 
             Spacer(modifier = Modifier.height(18.dp))
 
-            // ---------- RÉCAPITULATIF ----------
 
             Text(
                 text = "Récapitulatif",
@@ -341,9 +328,6 @@ fun CheckoutScreen(
             Spacer(modifier = Modifier.height(24.dp))
         }
 
-        // =================================================
-        // BOUTON : VALIDER LA COMMANDE
-        // =================================================
 
         Button(
             onClick = {
@@ -397,9 +381,6 @@ fun CheckoutScreen(
         }
     }
 
-    // =====================================================
-    // CONFIRMATION
-    // =====================================================
 
     confirmation?.let { (customer, count) ->
 

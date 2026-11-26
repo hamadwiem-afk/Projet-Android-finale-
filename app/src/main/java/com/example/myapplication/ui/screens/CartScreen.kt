@@ -174,7 +174,7 @@ fun CartScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(bottom = 16.dp, top = 4.dp)
+                        .padding(bottom = 8.dp, top = 2.dp)
                 ) {
 
                     Row(
@@ -197,14 +197,14 @@ fun CartScreen(
                         )
                     }
 
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(modifier = Modifier.height(8.dp))
 
                     Button(
                         onClick = onCheckout,
 
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(56.dp),
+                            .height(50.dp),
 
                         shape = CircleShape,
 
@@ -233,10 +233,6 @@ fun CartScreen(
 }
 
 
-/* =========================================================
-   LIGNE DU PANIER
-   ========================================================= */
-
 @Composable
 private fun CartRow(
     item: CartItem,
@@ -252,7 +248,7 @@ private fun CartRow(
             .clip(RoundedCornerShape(22.dp))
             .background(CoffeeColors.Surface)
             .clickable { onClick() }
-            .padding(12.dp),
+            .padding(10.dp),
 
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -263,7 +259,7 @@ private fun CartRow(
             contentDescription = item.coffee.title,
 
             modifier = Modifier
-                .size(76.dp)
+                .size(64.dp)
                 .clip(RoundedCornerShape(16.dp))
                 .background(CoffeeColors.SurfaceHigh),
 
@@ -289,7 +285,7 @@ private fun CartRow(
                 fontSize = 12.sp
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(5.dp))
 
             QuantityStepper(
                 quantity = item.quantity,
