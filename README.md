@@ -211,7 +211,7 @@ L'application utilise **TheCocktailDB**, une API REST qui fournit des informatio
 
 ### 6.5. Recherche et filtres
 
-La recherche par nom dans l'écran d'accueil est effectuée localement sur la liste chargée. Le bouton de catégorie « Chauds » a été retiré de l'interface ; la catégorie « Froids » reste visible.
+La recherche par nom dans l'écran d'accueil est effectuée localement sur la liste chargée. 
 
 ---
 
@@ -231,7 +231,7 @@ La recherche par nom dans l'écran d'accueil est effectuée localement sur la li
 
 ### 7.3. Détail d'un café
 
-- Image, nom, type (chaud / froid), description
+- Image, nom, description
 - Ingrédients (lecture seule, « optionnel » indiqué)
 - Choix de la **quantité**
 - Bouton **Ajouter au panier**
@@ -350,7 +350,6 @@ Internet est nécessaire pour charger les cafés. Favoris, panier et coordonnée
 | Écran d'accueil | Affichage correct, bouton Commencer fonctionnel |
 | Liste des boissons | Boissons récupérées depuis TheCocktailDB |
 | Recherche | Résultats correspondant au texte saisi |
-| Catégories Tous / Froids | Liste mise à jour |
 | Détail d'un café | Informations affichées, type correct |
 | Ajout aux favoris | Café ajouté dans l'écran Favoris |
 | Retrait des favoris | Café retiré |
